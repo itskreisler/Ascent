@@ -1,40 +1,94 @@
-# Ascent
-![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/4o3F/Ascent/total)
-![Discord](https://img.shields.io/discord/1180781478951530537?color=5865F2&label=403F%E2%80%99s%20Cafe&logo=discord&logoColor=white")
+# Flutter Template
 
+This is a Flutter template project that you can use as a starting point for your own applications. It includes a basic structure with four pages, a dark mode switch, a counter example, and examples of how to use some popular packages.
 
-A tool for retrieving wish link from Mihoyo games on Android with single device, no Root or PC required.
+## Prerequisites
 
-**Please give me a star if you like this tool**
+To build and run this application, you will need to have the following software installed:
 
-Thanks to @Mirai0009 for the excellent [guide](https://gist.github.com/Mirai0009/8615e52e09083de9c0ea2dc00dc62ea8). Thanks Dark_St4lker for Russian translation.  
-If you still have problems, please raise a issue or join our [Discord](https://discord.com/invite/6v6HEUaRWk) for support.
+*   **Flutter SDK:** You can find the installation instructions on the [official Flutter website](https://flutter.dev/docs/get-started/install).
+*   **Android Studio:** You can download it from the [official Android Studio website](https://developer.android.com/studio). Make sure to install the Android SDK as well.
 
-Supported:
+## How to build and run the app
 
-+ Xiaomi
-+ Honor
-+ Samsung
-+ Vivo/iQOO (Only Android 14, other versions need interaction with customer service)
-+ ....mostly all brands
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/your-username/your-repo.git
+    ```
+2.  **Install the dependencies:**
+    ```bash
+    flutter pub get
+    ```
+3.  **Run the app:**
+    ```bash
+    flutter run
+    ```
 
-Not supported:
+## How to create a new page
 
-+ ~~Vivo/iQOO~~
-+ ~~Samsung~~(Fixed by V2)
-+ Huawei/Honor(No wireless debug available, requires PC to enable)
+1.  **Create a new logic file:**
+    Create a new file in `lib/pages` with the following content:
+    ```dart
+    import 'package:get/get.dart';
 
-Ascent mainly simulates the ADB wireless debug pairing and connect protocol, thus filtering out the wish history URL from the WebView log of Unity. For tech details, please refer to [my blog post](https://403f.cafe/p/adb-tls-protocol/).
+    class MyPageLogic extends GetxController {
+    }
+    ```
+2.  **Create a new view file:**
+    Create a new file in `lib/pages` with the following content:
+    ```dart
+    import 'package:flutter/material.dart';
+    import 'package:get/get.dart';
 
+    import 'logic.dart';
 
+    class MyPage extends StatelessWidget {
+      MyPage({Key? key}) : super(key: key);
 
-## Build
+      final logic = Get.put(MyPageLogic());
 
-1. Make sure you have Flutter and Rust installed
-2. Simply run `flutter build apk`, it should auto configure everything
+      @override
+      Widget build(BuildContext context) {
+        return const Scaffold(
+          body: Center(
+            child: Text('Hello My Page'),
+          ),
+        );
+      }
+    }
+    ```
+3.  **Add the new page to the routes:**
+    Open the `lib/routes.dart` file and add a new route for your page:
+    ```dart
+    GetPage(name: '/my-page', page: () => MyPage()),
+    ```
+    You will also need to add a new entry to the `route2index` and `index2route` methods.
 
+## How to edit an existing page
 
+To edit an existing page, you just need to modify the corresponding view and logic files in the `lib/pages` directory. For example, to edit the home page, you would modify `lib/pages/home/view.dart` and `lib/pages/home/logic.dart`.
 
-[![Stargazers over time](https://starchart.cc/4o3F/Ascent.svg?variant=adaptive)](https://starchart.cc/4o3F/Ascent)
+## How to use the included packages
 
-[![Powered by DartNode](https://dartnode.com/branding/DN-Open-Source-sm.png)](https://dartnode.com "Powered by DartNode - Free VPS for Open Source")
+### easy_localization
+
+This package is used for internationalization. To add a new translation, you need to add a new JSON file to the `assets/translations` directory. For example, to add a French translation, you would create a `fr-FR.json` file with the following content:
+```json
+{
+  "hello": "Bonjour"
+}
+```
+You also need to add the new locale to the `supportedLocales` list in the `lib/main.dart` file.
+
+To use a translated string in your code, you can use the `tr()` method:
+```dart
+Text('hello'.tr()),
+```
+
+### flutter_foreground_task
+
+This package is used to run tasks in the background. You can find an example of how to use it in the `lib/pages/info/view.dart` file.
+
+### http
+
+This package is used to make HTTP requests. You can find an example of how to use it in the `lib/pages/info/view.dart` file.

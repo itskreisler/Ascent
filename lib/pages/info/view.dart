@@ -1,6 +1,12 @@
-import 'package:ascent/global_state.dart';
+import 'dart:convert';
+
+import 'package:ascent/foreground_task_handler.dart';
+import 'package:ascent/theme_controller.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
 
 import 'logic.dart';
 
@@ -8,99 +14,115 @@ class InfoPage extends StatelessWidget {
   InfoPage({Key? key}) : super(key: key);
 
   final logic = Get.put(InfoLogic());
+  final themeController = Get.put(ThemeController());
+
+  void _initForegroundTask() {
+    FlutterForegroundTask.init(
+      androidNotificationOptions: AndroidNotificationOptions(
+        channelId: 'notification_channel_id',
+        channelName: 'Foreground Task Notification',
+        channelDescription:
+            'This notification appears when a foreground task is running.',
+        channelImportance: NotificationChannelImportance.LOW,
+        priority: NotificationPriority.LOW,
+        iconData: const NotificationIconData(
+          resType: ResourceType.mipmap,
+          resPrefix: ResourcePrefix.ic,
+          name: 'launcher',
+        ),
+      ),
+      iosNotificationOptions: const IOSNotificationOptions(
+        showNotification: true,
+        playSound: false,
+      ),
+      foregroundTaskOptions: const ForegroundTaskOptions(
+        interval: 5000,
+        isOnceEvent: false,
+        autoRunOnBoot: true,
+        allowWakeLock: true,
+        allowWifiLock: true,
+      ),
+    );
+  }
+
+  Future<void> _startForegroundTask() async {
+    await FlutterForegroundTask.startService(
+      notificationTitle: 'Foreground Task is running',
+      notificationText: 'Tap to return to the app',
+      callback: () {
+        FlutterForegroundTask.setTaskHandler(ForegroundTaskHandler());
+      },
+    );
+  }
+
+  Future<void> _stopForegroundTask() async {
+    await FlutterForegroundTask.stopService();
+  }
+
+  Future<void> _fetchData() async {
+    final response = await http
+        .get(Uri.parse('https://jsonplaceholder.typicode.com/todos/1'));
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body);
+      Get.defaultDialog(
+        title: 'API Response',
+        content: Text(data['title']),
+      );
+    } else {
+      Get.defaultDialog(
+        title: 'Error',
+        content: const Text('Failed to fetch data'),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-        child: Padding(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Container(
-                width: 100,
-                height: 100,
-                clipBehavior: Clip.hardEdge,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(50),
-                ),
-                child: Image.network(
-                  "https://0.gravatar.com/avatar/3915902215ca977d6e1e82f82540cf1aab004717f087e996cb5ffaab43a8c681?size=1024",
-                  fit: BoxFit.cover,
-                ),
-              ),
-              const SizedBox(
-                width: 20,
-              ),
-              const Text(
-                "403F",
-                style: TextStyle(fontSize: 30),
-              ),
-            ],
-          ),
-          const SizedBox(
-            height: 20,
-          ),
-          const Text(
-            "Source code at ",
-            style: TextStyle(fontSize: 15),
-          ),
-          const Text(
-            "https://github.com/4o3F/Ascent",
-            style: TextStyle(fontSize: 15, color: Colors.indigoAccent),
-          ),
-          const SizedBox(
-            height: 20,
-          ),
-          const Text(
-            "Version: ${GlobalState.version}",
-            style: TextStyle(fontSize: 15, color: Colors.orangeAccent),
-          ),
-          const SizedBox(
-            height: 20,
-          ),
-          const Text(
-            "Contact me",
-            style: TextStyle(fontSize: 15),
-          ),
-          const Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Text("Email: "),
-              Text("4o3f@proton.me",
-                  style: TextStyle(color: Colors.blueAccent)),
-            ],
-          ),
-          const SizedBox(
-            height: 10,
-          ),
-          const Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Text("Discord: "),
-              Text("403F", style: TextStyle(color: Colors.blueAccent)),
-            ],
-          ),
-          const SizedBox(
-            height: 10,
-          ),
-          const Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Text("QQ: "),
-              Text("855857816", style: TextStyle(color: Colors.blueAccent)),
-            ],
-          ),
-        ],
+    _initForegroundTask();
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Info'),
       ),
-    ));
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text('hello'.tr()),
+            const SizedBox(height: 20),
+            const Text('Dark Mode'),
+            Obx(
+              () => Switch(
+                value: themeController.isDarkMode,
+                onChanged: (value) {
+                  themeController.toggleTheme();
+                },
+              ),
+            ),
+            const SizedBox(height: 20),
+            const Text('Foreground Task'),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ElevatedButton(
+                  onPressed: _startForegroundTask,
+                  child: const Text('Start'),
+                ),
+                const SizedBox(width: 20),
+                ElevatedButton(
+                  onPressed: _stopForegroundTask,
+                  child: const Text('Stop'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+            const Text('HTTP Request'),
+            ElevatedButton(
+              onPressed: _fetchData,
+              child: const Text('Fetch Data'),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
