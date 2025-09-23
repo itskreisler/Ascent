@@ -27,6 +27,7 @@ class GlobalState {
     Locale('en', 'US'),
     Locale('zh', 'CN'),
     Locale('ru', 'RU'),
+    Locale('es'),
   ];
 
   static void init() async {

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:ascent/global_state.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ascent/native/frb_generated.dart';
 import 'package:ascent/routes.dart';
 import 'package:bruno/bruno.dart';
@@ -24,6 +25,18 @@ void main() async {
   // Load localizations
   await EasyLocalization.ensureInitialized();
 
+  final prefs = await SharedPreferences.getInstance();
+  final localeString = prefs.getString('locale');
+  Locale? startLocale;
+  if (localeString != null) {
+    final parts = localeString.split('-');
+    if (parts.length > 1) {
+      startLocale = Locale(parts[0], parts[1]);
+    } else {
+      startLocale = Locale(parts[0]);
+    }
+  }
+
   await RustLib.init();
   // Set some final global data
   GlobalState.init();
@@ -35,6 +48,7 @@ void main() async {
         supportedLocales: GlobalState.supportedLocale,
         path: GlobalState.localizationAssetPath,
         fallbackLocale: GlobalState.supportedLocale[0],
+        startLocale: startLocale,
         child: const AscentApp(),
       ),
     ),
@@ -153,7 +167,7 @@ class AscentApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     initReceiveIntent();
-    GlobalState.locale = context.deviceLocale.toString();
+    GlobalState.locale = context.locale.toString();
     checkUpdate();
     initLogger();
     return MaterialApp(
@@ -166,6 +180,9 @@ class AscentApp extends StatelessWidget {
             Expanded(
               child: Scaffold(
                 body: GetMaterialApp(
+                  localizationsDelegates: context.localizationDelegates,
+                  supportedLocales: context.supportedLocales,
+                  locale: context.locale,
                   initialRoute: Routes.defaultRoute,
                   getPages: Routes.routes,
                   defaultTransition: Transition.fade,

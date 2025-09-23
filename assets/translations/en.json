@@ -89,5 +89,14 @@
     "title": "Please contact support",
     "copy": "Copy",
     "copied": "Copied"
+  },
+  "info_page": {
+    "source_code_at": "Source code at ",
+    "version": "Version: {version}",
+    "contact_me": "Contact me",
+    "email": "Email: ",
+    "discord": "Discord: ",
+    "qq": "QQ: ",
+    "language": "Language"
   }
 }

@@ -33,6 +33,7 @@ dependencies:
   bruno: 3.4.3
   get: ^4.6.6
   path_provider: ^2.1.1
+  shared_preferences: ^2.2.2
   easy_localization: ^3.0.3
   flutter_foreground_task:
     git:

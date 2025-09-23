@@ -1,4 +1,5 @@
 import 'package:ascent/global_state.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -46,9 +47,9 @@ class InfoPage extends StatelessWidget {
           const SizedBox(
             height: 20,
           ),
-          const Text(
-            "Source code at ",
-            style: TextStyle(fontSize: 15),
+          Text(
+            tr('info_page.source_code_at'),
+            style: const TextStyle(fontSize: 15),
           ),
           const Text(
             "https://github.com/4o3F/Ascent",
@@ -57,46 +58,77 @@ class InfoPage extends StatelessWidget {
           const SizedBox(
             height: 20,
           ),
-          const Text(
-            "Version: ${GlobalState.version}",
-            style: TextStyle(fontSize: 15, color: Colors.orangeAccent),
+          Text(
+            tr('info_page.version', args: [GlobalState.version]),
+            style: const TextStyle(fontSize: 15, color: Colors.orangeAccent),
           ),
           const SizedBox(
             height: 20,
           ),
-          const Text(
-            "Contact me",
-            style: TextStyle(fontSize: 15),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                tr('info_page.language'),
+                style: const TextStyle(fontSize: 15),
+              ),
+              const SizedBox(width: 10),
+              DropdownButton<Locale>(
+                value: context.locale,
+                onChanged: (Locale? newLocale) {
+                  if (newLocale != null) {
+                    logic.changeLocale(context, newLocale);
+                  }
+                },
+                items: GlobalState.supportedLocale
+                    .map<DropdownMenuItem<Locale>>((Locale value) {
+                  return DropdownMenuItem<Locale>(
+                    value: value,
+                    child: Text(value.toLanguageTag()),
+                  );
+                }).toList(),
+              ),
+            ],
           ),
-          const Row(
+          const SizedBox(
+            height: 20,
+          ),
+          Text(
+            tr('info_page.contact_me'),
+            style: const TextStyle(fontSize: 15),
+          ),
+          const SizedBox(
+            height: 10,
+          ),
+          Row(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Text("Email: "),
-              Text("4o3f@proton.me",
+              Text(tr('info_page.email')),
+              const Text("4o3f@proton.me",
                   style: TextStyle(color: Colors.blueAccent)),
             ],
           ),
           const SizedBox(
             height: 10,
           ),
-          const Row(
+          Row(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Text("Discord: "),
-              Text("403F", style: TextStyle(color: Colors.blueAccent)),
+              Text(tr('info_page.discord')),
+              const Text("403F", style: TextStyle(color: Colors.blueAccent)),
             ],
           ),
           const SizedBox(
             height: 10,
           ),
-          const Row(
+          Row(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Text("QQ: "),
-              Text("855857816", style: TextStyle(color: Colors.blueAccent)),
+              Text(tr('info_page.qq')),
+              const Text("855857816", style: TextStyle(color: Colors.blueAccent)),
             ],
           ),
         ],

@@ -1,0 +1,102 @@
+{
+  "title": "Ascenso",
+  "navigation": {
+    "home": "Inicio",
+    "pair": "Emparejar",
+    "connect": "Conectar",
+    "info": "Información"
+  },
+  "home": {
+    "star": "Si te gusta Ascent, dale una estrella ;D",
+    "support": "Obtener Soporte",
+    "developer_option": {
+      "status": "Estado de Opciones de Desarrollador: ",
+      "enabled": "Habilitado",
+      "disabled": "Deshabilitado"
+    },
+    "root": {
+      "name": "Obtener Enlace",
+      "enabled": "¡Root Habilitado!",
+      "direct_connect": "Puedes presionar conectar directamente"
+    },
+    "pairing": {
+      "name": "Emparejar",
+      "status": "Estado de Emparejamiento ADB: ",
+      "paired": "Emparejado",
+      "wait_pairing": "Esperando Emparejamiento"
+    },
+    "connect": {
+      "name": "Conectar",
+      "status": "Estado de Conexión ADB: ",
+      "connected": "Conectado",
+      "wait_connect": "Esperando Conexión"
+    }
+  },
+  "pair": {
+    "guide": {
+      "prepare_guide": "Por favor, sigue la guía en la notificación para el proceso de emparejamiento ADB",
+      "pair": "Iniciar Emparejamiento",
+      "reset": "Restablecer Certificado de Emparejamiento"
+    },
+    "notification_title": "Emparejamiento de Ascent",
+    "notification_description": {
+      "guide_port": "Abre la depuración inalámbrica y haz clic en 'Emparejar dispositivo con código de emparejamiento'\nIngresa el puerto de emparejamiento haciendo clic en el siguiente botón",
+      "guide_code": "Por favor, ingresa el código de emparejamiento (6 dígitos) debajo del botón",
+      "error_init": "Falló el inicio del servicio en primer plano, por favor contacta al desarrollador",
+      "pair_port": "Puerto: ",
+      "pair_code": "Código: ",
+      "pair_success": "Emparejamiento exitoso, por favor regresa a Ascent",
+      "pair_fail": "Falló el emparejamiento, por favor verifica el código de emparejamiento\n"
+    },
+    "notification_reply_button": "Ingresa los datos aquí"
+  },
+  "connect": {
+    "guide": {
+      "prepare_guide": "Abre el juego después de conectar\nSerás notificado al tener éxito",
+      "connect": "¡Conectar!",
+      "in_progress": "Esperando...",
+      "reset": "Restablecer Proceso",
+      "root_connect": "¡Conexión Root!"
+    },
+    "notification_title": "Conexión de Ascent",
+    "notification_description": {
+      "connecting": "Puerto no detectado, ingresa el número de puerto de 5 dígitos detrás de la dirección IP",
+      "waiting": "Por favor, abre el juego, esperando el enlace",
+      "success": "Éxito, por favor regresa a Ascent",
+      "fail": "Falló, por favor verifica el puerto\n",
+      "repair": "Certificado inválido, por favor rehaz el emparejamiento"
+    },
+    "notification_reply_button": "Ingresa los datos aquí",
+    "link_action": {
+      "title": "Enlace del historial de deseos",
+      "copy_button": "Copiar",
+      "copied": "Copiado"
+    }
+  },
+  "root_connect": {
+    "notification_title": "Conexión Root de Ascent",
+    "notification_description": {
+      "waiting": "Esperando el enlace",
+      "success": "Éxito, por favor regresa a Ascent"
+    }
+  },
+  "update": {
+    "title": "Nueva versión ",
+    "ok": "Actualizar",
+    "cancel": "Ahora no"
+  },
+  "error": {
+    "title": "Por favor, contacta al soporte",
+    "copy": "Copiar",
+    "copied": "Copiado"
+  },
+  "info_page": {
+    "source_code_at": "Código fuente en ",
+    "version": "Versión: {version}",
+    "contact_me": "Contáctame",
+    "email": "Correo: ",
+    "discord": "Discord: ",
+    "qq": "QQ: ",
+    "language": "Idioma"
+  }
+}
